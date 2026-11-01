@@ -24,57 +24,7 @@ const PAGE_MARKUP = String.raw`<section class="hero-intro" id="home">
     <div class="hero-hud"><div><div class="hud-line"></div><span>Carrier platform</span><strong>AC / 01</strong></div><div><div class="hud-line"></div><span>Fleet architecture</span><strong>1 + 2 UAVs</strong></div></div>
   </div>
   <div class="flight-caption"><span>01 / AEROCADASTRA</span><span>PRECISION IN MOTION</span></div>
-  <a class="hero-scroll" href="#systems">Scroll to explore</a>
-</section>
-
-<section id="systems" class="hero-systems" style="padding-top:120px">
-  <div class="wrap">
-    <div class="stage">
-      <div class="box">
-        <span class="lbl"><span>// The mothership</span><span>Schematic / not to scale</span></span>
-        <div class="bp">
-        <svg viewBox="0 0 900 470" role="img" aria-label="Schematic of the AeroCadastra carrier with five interactive markers">
-          <line class="thin" x1="450" y1="20" x2="450" y2="450" stroke-dasharray="4 6"/>
-          <rect class="scan" x="40" y="10" width="820" height="2"/>
-          <!-- wings -->
-          <path class="air" d="M432 170 L70 215 Q58 230 66 246 L432 232 Z"/>
-          <path class="air" d="M468 170 L830 215 Q842 230 834 246 L468 232 Z"/>
-          <!-- tail -->
-          <path class="air" d="M442 388 L330 414 L336 428 L442 412 Z"/>
-          <path class="air" d="M458 388 L570 414 L564 428 L458 412 Z"/>
-          <!-- fuselage -->
-          <path class="air" d="M450 36 C470 66 476 140 470 262 L460 408 L440 408 L430 262 C424 140 430 66 450 36 Z"/>
-          <!-- lens, antenna, compute -->
-          <circle class="thin" cx="450" cy="110" r="9"/><circle class="thin" cx="450" cy="110" r="3"/>
-          <circle class="thin" cx="450" cy="200" r="7"/><line class="thin" x1="443" y1="200" x2="457" y2="200"/><line class="thin" x1="450" y1="193" x2="450" y2="207"/>
-          <rect class="thin" x="438" y="308" width="24" height="26"/>
-          <!-- child drones -->
-          <g id="cl"><line class="thin" x1="238" y1="245" x2="272" y2="279"/><line class="thin" x1="272" y1="245" x2="238" y2="279"/><ellipse class="air" cx="255" cy="262" rx="12" ry="7"/>
-            <circle class="rot" cx="238" cy="245" r="10"/><circle class="rot" cx="272" cy="245" r="10"/><circle class="rot" cx="238" cy="279" r="10"/><circle class="rot" cx="272" cy="279" r="10"/></g>
-          <g><line class="thin" x1="628" y1="245" x2="662" y2="279"/><line class="thin" x1="662" y1="245" x2="628" y2="279"/><ellipse class="air" cx="645" cy="262" rx="12" ry="7"/>
-            <circle class="rot" cx="628" cy="245" r="10"/><circle class="rot" cx="662" cy="245" r="10"/><circle class="rot" cx="628" cy="279" r="10"/><circle class="rot" cx="662" cy="279" r="10"/></g>
-
-          <!-- markers -->
-          <g class="hs on" data-k="airframe" tabindex="0" role="button" aria-label="Airframe"><circle class="p" cx="140" cy="223" r="8"/><circle class="d" cx="140" cy="223" r="8"/><text x="140" y="262" text-anchor="middle">01 Airframe</text></g>
-          <g class="hs" data-k="payload" tabindex="0" role="button" aria-label="Imaging payload"><circle class="p" cx="450" cy="110" r="8"/><circle class="d" cx="450" cy="110" r="8"/><text x="474" y="115">02 Imaging payload</text></g>
-          <g class="hs" data-k="gnss" tabindex="0" role="button" aria-label="Positioning"><circle class="p" cx="450" cy="200" r="8"/><circle class="d" cx="450" cy="200" r="8"/><text x="474" y="187">03 RTK / GNSS</text></g>
-          <g class="hs" data-k="child" tabindex="0" role="button" aria-label="Child drone"><circle class="p" cx="255" cy="262" r="8"/><circle class="d" cx="255" cy="262" r="8"/><text x="255" y="312" text-anchor="middle">04 Child drone</text></g>
-          <g class="hs" data-k="child" tabindex="0" role="button" aria-label="Child drone"><circle class="p" cx="645" cy="262" r="8"/><circle class="d" cx="645" cy="262" r="8"/><text x="645" y="312" text-anchor="middle">04 Child drone</text></g>
-          <g class="hs" data-k="link" tabindex="0" role="button" aria-label="Data link"><circle class="p" cx="450" cy="321" r="8"/><circle class="d" cx="450" cy="321" r="8"/><text x="474" y="326">05 Data link</text></g>
-        </svg>
-        </div>
-      </div>
-
-      <div class="box list">
-        <span class="lbl"><span>// Systems</span><span>Tap a marker</span></span>
-        <div class="item on" data-k="airframe"><button class="hd"><i>01</i>Fixed-wing airframe</button><div class="bd"><p>The mothership is an original, team-designed fixed-wing airframe intended to carry and coordinate two child quadcopters. Its performance remains subject to bench and flight validation.</p><div class="chips"><span>Fixed-wing</span><span>Large-area coverage</span></div></div></div>
-        <div class="item" data-k="payload"><button class="hd"><i>02</i>Imaging payload</button><div class="bd"><p>The current video baseline uses an MS MINI camera and DakeFPV video transmitter. Imagery and AI perception are intended to support detection and mapping; integrated performance is not yet validated.</p><div class="chips"><span>MS MINI camera</span><span>AI baseline</span></div></div></div>
-        <div class="item" data-k="gnss"><button class="hd"><i>03</i>RTK / GNSS positioning</button><div class="bd"><p>GNSS provides positioning for navigation and geo-referencing. RTK/PPK precision is a future upgrade, and cadastral-grade accuracy must be demonstrated through measured validation before it is claimed.</p><div class="chips"><span>GNSS baseline</span><span>RTK / PPK planned</span></div></div></div>
-        <div class="item" data-k="child"><button class="hd"><i>04</i>Child drones</button><div class="bd"><p>The two child quadcopters are designed to work with the carrier through shared identity, telemetry, deployment and video interfaces. The three-feed system remains a core integration target.</p><div class="chips"><span>2 child drones</span><span>Telemetry</span><span>Video feed</span></div></div></div>
-        <div class="item" data-k="link"><button class="hd"><i>05</i>Data link</button><div class="bd"><p>The target architecture brings fleet telemetry and three independent video feeds to one ground station, with ROS 2 software, AI perception and geospatial processing. End-to-end integration still requires validation.</p><div class="chips"><span>ROS 2 Jazzy</span><span>Ground station</span><span>3 video feeds target</span></div></div></div>
-      </div>
-    </div>
-  </div>
+  <a class="hero-scroll" href="#about">Scroll to explore</a>
 </section>
 
 <section id="about">
@@ -100,25 +50,29 @@ const PAGE_MARKUP = String.raw`<section class="hero-intro" id="home">
           <p>The proposed solution further integrates these records into a unified digital land-information workflow:</p>
           <div class="chips"><span>Record of Rights (RoR)</span><span>Mutation records</span><span>Registration data</span><span>Survey maps</span><span>Ownership history</span><span>Precise geo-coordinates</span></div>
           <p style="margin-top:14px">The intended workflow can flag possible discrepancies for field verification; it does not independently establish legal ownership or cadastral boundaries.</p></div>
-        <div class="callout"><h3>The objective</h3>
-          <p>To validate a scalable multi-UAV system for <strong>coordinated aerial coverage, unified telemetry and three-feed video</strong>, with potential applications in land survey, agriculture, disaster response, infrastructure inspection and environmental monitoring.</p></div>
         <div class="scale"><span><b>1</b> carrier</span><u>+</u><span><b>2</b> child drones</span><u>&rarr;</u><span>larger coordinated fleets</span></div>
         <p class="note">The initial proof of concept is one carrier, two child drones, one ground station and three video feeds. Larger fleets are a future goal, dependent on validation of the core interfaces.</p>
       </div>
-      <div>
-        <div class="tag">// Milestones</div>
-        <!-- Statuses are editable: class "done", "" (in progress) or "next". Add dates inside the span if you want them. -->
-        <ul class="mile">
-          <li class="done"><b>Concept <em>Done</em></b><span>System architecture defined: one fixed-wing carrier and two autonomous child drones.</span></li>
-          <li><b>Prototype airframe <em>Baseline selected</em></b><span>Custom-designed carrier airframe and PETG for rigid/high-load printed parts; practical validation remains pending.</span></li>
-          <li><b>AI perception baseline <em>Selected</em></b><span>YOLO26n fine-tuned on VisDrone is the planned baseline; validated field performance is not yet claimed.</span></li>
-          <li><b>Ground station <em>In progress</em></b><span>Integrating fleet telemetry, three independent video feeds, AI perception and geospatial workflows in one operator station.</span></li>
-          <li class="next"><b>Land records integration <em>Next</em></b><span>Linking RoR, mutation records and survey maps to precise geo-coordinates.</span></li>
-          <li class="next"><b>Validation <em>Next</em></b><span>Complete bench tests and controlled flight tests; record measured results before making performance claims.</span></li>
-          <li class="next"><b>Fleet scale-up <em>Next</em></b><span>Move from one carrier and two child drones to larger coordinated fleets.</span></li>
-        </ul>
-      </div>
     </div>
+  </div>
+</section>
+
+<section id="achievements" class="ach-screen">
+  <div class="wrap">
+    <div class="tag">// Milestones</div>
+    <h3 class="ach-title">Flight <em>achievements</em></h3>
+    <!-- HOW TO EDIT: change the number inside <strong> and the small caption inside <small>.
+         When a number is real, delete the word "pending" from that card's class so it lights up.
+         Only enter measured values from logged flights. -->
+    <div class="ach">
+      <div class="pending"><span>Total flight time</span><strong>--<u>min</u></strong><small>Longest single flight</small></div>
+      <div class="pending"><span>Max altitude</span><strong>--<u>m</u></strong><small>Above ground level</small></div>
+      <div class="pending"><span>Max speed</span><strong>--<u>km/h</u></strong><small>Ground speed</small></div>
+      <div class="pending"><span>Distance flown</span><strong>--<u>km</u></strong><small>Longest single flight</small></div>
+      <div class="pending"><span>Test flights</span><strong>--</strong><small>Completed flights</small></div>
+      <div class="pending"><span>Payload carried</span><strong>--<u>kg</u></strong><small>Child drones on board</small></div>
+    </div>
+    <p class="ach-note">Figures come from logged test flights only.</p>
   </div>
 </section>
 
@@ -128,7 +82,7 @@ const PAGE_MARKUP = String.raw`<section class="hero-intro" id="home">
     <h2>System <em>demonstration</em></h2>
     <div class="box work">
       <span class="lbl"><span>// System demo</span></span>
-      <video controls preload="metadata" playsInline>
+      <video controls preload="metadata" playsInline poster="/images/aerocadastra-video-thumbnail.png">
   <source
     src="/videos/aerocadastra-demo.mp4"
     type="video/mp4"
@@ -138,22 +92,19 @@ const PAGE_MARKUP = String.raw`<section class="hero-intro" id="home">
   </div>
 </section>
 
-<section>
+<section id="investor">
   <div class="wrap">
     <div class="partner">
-      <div className="logo-box">
-  <img
-    src="/images/ekagracit-logo.png"
-    alt="EkAgracit logo"
-  />
-</div>
+      <a class="logo-box" href="https://ekagracit.com/coming-soon" target="_blank" rel="noopener noreferrer">
+        <img src="/images/ekagracit-logo.png" alt="ekAgracit logo" />
+      </a>
       <div>
-        <div class="tag">// Project context</div>
-        <h2>Engineering <em>baseline</em></h2>
-        <p>AeroCadastra’s technical baseline includes a custom fixed-wing mothership, child quadcopters, ROS 2 software, AI perception and a unified video architecture.</p>
-        <p>The project is being developed by the AeroCadastra team at Amity School of Engineering and Technology for Smart India Hackathon 2026. No external partnership is asserted here.</p>
+        <div class="tag">// Our investor</div>
+        <h2>Backed by <em>ekAgracit</em></h2>
+        <p>ekAgracit is one of the investors behind AeroCadastra, and they have also helped us with technology. Their support helps us take the mothership and child drone fleet from design towards hardware, testing and validation.</p>
+        <p>ekAgracit Technologies Private Limited is building a next-generation digital ecosystem: one unified gateway for AI, cyber security, cloud, digital operations and workforce intelligence. Their guiding line is &ldquo;Focus is the only way forward,&rdquo; which is a good description of how we want to build too.</p>
         <div class="chips"><span>AI</span><span>Cyber security</span><span>Cloud</span><span>Digital operations</span><span>Workforce intelligence</span></div>
-        <a class="btn" href="#systems">Explore systems</a>
+        <a class="btn" href="https://ekagracit.com/coming-soon" target="_blank" rel="noopener noreferrer">Visit ekAgracit</a>
       </div>
     </div>
   </div>
@@ -303,18 +254,53 @@ svg text{font-family:var(--mono);font-size:12.5px;letter-spacing:.18em;fill:#7d7
 /* about + milestones */
 .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
 @media(max-width:960px){.cols{grid-template-columns:1fr}}
-.mile{list-style:none;border-left:1px solid var(--red);padding-left:24px}
-.mile li{position:relative;margin-bottom:20px}
-.mile li::before{content:"";position:absolute;left:-28px;top:7px;width:7px;height:7px;background:var(--red)}
-.mile li.next::before{background:var(--bg);border:1px solid var(--red)}
-.mile b{display:block;font-weight:400;color:#fff;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
-.mile em{font-style:normal;font-size:10px;letter-spacing:.22em;border:1px solid var(--red);color:var(--red2);padding:1px 7px;margin-left:8px;vertical-align:1px}
-.mile .done em{background:var(--red);color:#fff}
-.mile .next em{border-color:#444;color:var(--dim)}
-.mile span{display:block;color:#9a9a9a;font-size:13px;line-height:1.7;margin-top:2px}
+.ach-title{font-family:var(--display);font-weight:900;font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:.08em;text-transform:uppercase;margin:0 0 18px;line-height:1.2;color:#fff}
+.ach-title em{font-style:normal;color:var(--red2)}
+.ach{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ach>div{position:relative;border:1px solid var(--line);background:var(--panel);padding:16px 16px 14px;overflow:hidden}
+.ach>div::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--red)}
+.ach span{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--red2);margin-bottom:8px}
+.ach strong{display:block;font-family:var(--display);font-weight:900;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.1;letter-spacing:.02em;color:#fff}
+.ach strong u{text-decoration:none;font-size:.45em;letter-spacing:.12em;color:#9a9a9a;margin-left:6px;font-weight:400}
+.ach small{display:block;font-size:11px;letter-spacing:.08em;color:#8a8a8a;margin-top:6px}
+.ach .pending{border-style:dashed}
+.ach .pending::before{background:#444}
+.ach .pending strong{color:#555}
+.ach-screen{min-height:100svh;display:flex;align-items:center;padding:96px 0}
+.ach-screen .wrap{width:100%}
+.ach-screen .ach-title{font-size:clamp(2rem,5vw,3.6rem);margin-bottom:36px}
+.ach-screen .ach{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ach-screen .ach>div{padding:34px 28px 30px;min-height:20vh}
+.ach-screen .ach span{font-size:12px;margin-bottom:14px}
+.ach-screen .ach strong{font-size:clamp(2.2rem,5vw,4rem)}
+.ach-screen .ach small{font-size:13px;margin-top:10px}
+.ach-screen .ach-note{font-size:12px!important;margin-top:24px}
+@media(max-width:800px){.ach-screen .ach{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ach-screen .ach>div{padding:22px 16px}}
+.ach-note{font-size:11px!important;color:#6f6f6f!important;margin-top:12px}
 
 .work{max-width:900px;text-align:left}
 .about p{max-width:640px}
+
+/* Full-screen About section: use the entire content width instead of leaving
+   an unused second grid column, while keeping every existing element intact. */
+#about{
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding:clamp(64px,8vh,110px) 0;
+}
+#about>.wrap{width:100%}
+#about .cols{grid-template-columns:minmax(0,1fr);width:100%}
+#about .about{width:100%;max-width:none}
+#about .about p{max-width:none}
+#about .feat{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+@media(max-width:760px){
+  #about{min-height:auto;padding:64px 0}
+  #about .feat{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){
+  #about .feat{grid-template-columns:minmax(0,1fr)}
+}
 .lead{font-size:16px;line-height:1.8;color:#e4e4e4!important;border-left:2px solid var(--red);padding-left:18px;margin-bottom:22px}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:34px}
 .feat div{border:1px solid var(--line);background:var(--panel);padding:12px 14px;font-size:12px;letter-spacing:.1em;line-height:1.5;color:#cfcfcf}
@@ -519,22 +505,12 @@ export default function AeroCadastraPage() {
     };
     frame = requestAnimationFrame(animate);
 
-    const show = (key: string) => {
-      host.querySelectorAll<HTMLElement>(".hs, .item").forEach(el => el.classList.toggle("on", el.dataset.k === key));
-    };
-    const markers = Array.from(host.querySelectorAll<HTMLElement>(".hs"));
-    const items = Array.from(host.querySelectorAll<HTMLElement>(".item"));
-    const markerHandlers = markers.map(el => { const fn = () => show(el.dataset.k || "airframe"); el.addEventListener("click", fn); el.addEventListener("mouseenter", fn); el.addEventListener("focus", fn); return [el, fn] as const; });
-    const itemHandlers = items.map(el => { const button = el.querySelector<HTMLElement>(".hd"); const fn = () => show(el.dataset.k || "airframe"); button?.addEventListener("click", fn); return [button, fn] as const; });
-    show("airframe");
 
     return () => {
       componentDisposed = true;
       cancelAnimationFrame(frame); observer.disconnect(); renderer.dispose();
       landingPulse.geometry.dispose(); pulseMaterial.dispose();
       canvas.removeEventListener("pointerdown", onDown); canvas.removeEventListener("pointermove", onMove); canvas.removeEventListener("pointerup", onUp); canvas.removeEventListener("pointercancel", onUp); canvas.removeEventListener("keydown", onKey);
-      markerHandlers.forEach(([el, fn]) => { el.removeEventListener("click", fn); el.removeEventListener("mouseenter", fn); el.removeEventListener("focus", fn); });
-      itemHandlers.forEach(([el, fn]) => el?.removeEventListener("click", fn));
       scene.traverse(obj => { if (obj instanceof THREE.Mesh) { obj.geometry.dispose(); const materials = Array.isArray(obj.material) ? obj.material : [obj.material]; materials.forEach(m => m.dispose()); } });
     };
   }, []);
