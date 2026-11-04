@@ -402,14 +402,21 @@ export default function AeroCadastraPage() {
         const modelScale = 6.4 / maxDimension;
         geometry.scale(modelScale, modelScale, modelScale);
         geometry.computeVertexNormals();
-        const aircraft = new THREE.Mesh(geometry, paint);
-        // Correct the STL's local forward axis so the aircraft flies nose-first
-        // instead of presenting its tail as the leading end during the entrance.
-        aircraft.rotation.y = Math.PI;
-        aircraft.name = "AeroCadastra-STL-Aircraft";
-        aircraft.castShadow = true;
-        aircraft.receiveShadow = true;
-        plane.add(aircraft);
+        
+const aircraft = new THREE.Mesh(geometry, paint);
+
+// Separate STL orientation correction from flight animation.
+const aircraftOrientation = new THREE.Group();
+
+// Rotate the STL into a natural horizontal flying position.
+aircraftOrientation.rotation.set(-Math.PI / 2, 0, 0);
+
+// Preserve the corrected forward direction.
+aircraft.rotation.y = Math.PI;
+
+aircraftOrientation.add(aircraft);
+plane.add(aircraftOrientation);
+
       },
       undefined,
       (error) => console.error("Could not load AeroCadastra STL. Check public/models/aerocadastra-plane.stl", error)
@@ -423,6 +430,7 @@ export default function AeroCadastraPage() {
     const landingGlow = new THREE.PointLight(0xc74737, 0, 5); landingGlow.position.set(0, -1.35, 0); scene.add(landingGlow);
 
     let targetX = -0.13, targetY = 0.48, rotX = -0.13, rotY = -1.0, dragging = false, px = 0, py = 0;
+    let landingPoseApplied = false;
     const start = performance.now();
     const onDown = (e: PointerEvent) => { dragging = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); };
     const onMove = (e: PointerEvent) => { if (!dragging) return; targetY += (e.clientX - px) * 0.009; targetX += (e.clientY - py) * 0.006; targetX = Math.max(-0.8, Math.min(0.8, targetX)); px = e.clientX; py = e.clientY; };
@@ -463,6 +471,12 @@ export default function AeroCadastraPage() {
       const isEntering = t < entryDuration;
       const isOrbiting = t >= orbitStart && t < orbitEnd;
       const isSettling = t >= orbitEnd && t < orbitEnd + settleDuration;
+      // Set the final pose once, then keep it as the interactive resting orientation.
+      if (t >= orbitEnd + settleDuration && !landingPoseApplied) {
+        targetY = 0.48 + Math.PI;
+        targetX = -0.14;
+        landingPoseApplied = true;
+      }
       if (isEntering) {
         plane.position.set(entryX, entryY, entryZ);
       } else if (isOrbiting) {
@@ -479,13 +493,42 @@ export default function AeroCadastraPage() {
       const orbitScale = 0.78 + 0.1 * (0.5 + 0.5 * Math.sin(angle + Math.PI / 2));
       const settleScale = 0.86 * (1 - settleEase) + 1.0 * settleEase;
       plane.scale.setScalar(isEntering ? entryScale : isOrbiting ? orbitScale : settleScale);
-      const bank = isOrbiting ? -Math.cos(angle) * 0.38 : isEntering ? -0.08 * (1 - approachEase) : 0;
-      // Enter with the aircraft’s right side presented to the camera; the model’s local +Z nose axis uses +PI/2 here.
-      const orbitYaw = isOrbiting ? targetY + Math.cos(angle) * 0.32 : isEntering ? Math.PI / 2 : targetY;
-      const orbitPitch = isOrbiting ? targetX + Math.sin(angle) * 0.12 : targetX;
-      plane.rotation.x += (orbitPitch - plane.rotation.x) * 0.075;
-      plane.rotation.y += (orbitYaw - plane.rotation.y) * 0.075;
-      plane.rotation.z += (bank - plane.rotation.z) * 0.085;
+      
+// Flight attitude: orbit naturally, then turn once into a stable landing pose.
+// Keep the final target after settling; otherwise the yaw falls back to targetY
+// and the aircraft appears to spin back around.
+const landingPitch = -0.14;
+const landingYaw = -1;
+const landingRoll = 0.10;
+const hasLanded = t >= orbitEnd + settleDuration;
+
+const bank = isOrbiting
+  ? -Math.cos(angle) * 0.22
+  : isEntering
+    ? -0.05 * (1 - approachEase)
+    : (isSettling || hasLanded)
+      ? landingRoll
+      : 0;
+
+// The STL's correct landing pose is retained, while the entrance and full orbit
+// use the opposite heading so the aircraft travels facing screen-right.
+const flightYawOffset = -1;
+
+const orbitYaw = isOrbiting
+  ? targetY + flightYawOffset + Math.cos(angle) * 0.18
+  : isEntering
+    ? Math.PI / 2 + flightYawOffset
+    : landingYaw;
+
+const orbitPitch = isOrbiting
+  ? targetX + Math.sin(angle) * 0.07
+  : isSettling
+    ? landingPitch
+    : targetX;
+
+      plane.rotation.x += (orbitPitch - plane.rotation.x) * 0.055;
+      plane.rotation.y += (orbitYaw - plane.rotation.y) * 0.055;
+      plane.rotation.z += (bank - plane.rotation.z) * 0.06;
       // No smoke or flight trail: keep the aircraft silhouette crisp during the entire animation.
       const landingAge = Math.max(0, t - orbitEnd);
       const pulseProgress = Math.min(landingAge / 1.25, 1);
