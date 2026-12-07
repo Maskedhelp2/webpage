@@ -8,19 +8,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const ITEMS = [
   {
     idx: '01', type: 'WORK',
-    role: 'RESEARCH INTERN',
-    org: 'AMEYA SONIC OPTEO SYSTEMS',
-    orgUrl: 'https://ameyasonicopteosystem.com',
-    period: '2026 — PRESENT',
-    year: '2026',
-    mode: 'ON-SITE',
-    location: 'INDIA',
-    tags: ['RESEARCH', 'SYSTEMS', 'ON-SITE'],
-    description: 'Contributing to R&D in advanced systems engineering at Ameya Sonic Opteo Systems. Working on applied technical projects within a specialised engineering environment.',
-    skills: [] as string[],
-  },
-  {
-    idx: '02', type: 'WORK',
     role: 'LEAD DEVELOPER INTERN',
     org: 'INDCASTING.COM',
     orgUrl: 'https://indcasting.com',
@@ -33,7 +20,7 @@ const ITEMS = [
     skills: [] as string[],
   },
   {
-    idx: '03', type: 'WORK',
+    idx: '02', type: 'WORK',
     role: 'TECHNOLOGY INTERN',
     org: 'KARVY INNOTECH LTD.',
     orgUrl: 'https://www.linkedin.com/company/karvy-innotech-ltd/',
@@ -46,7 +33,7 @@ const ITEMS = [
     skills: [] as string[],
   },
   {
-    idx: '04', type: 'EDUCATION',
+    idx: '03', type: 'EDUCATION',
     role: 'B.TECH — ARTIFICIAL INTELLIGENCE',
     org: 'AMITY UNIVERSITY, NOIDA',
     orgUrl: 'https://www.linkedin.com/school/amity-university/',
