@@ -1,5 +1,6 @@
 'use client'
 
+import AsciiHero from '@/components/AsciiHero'
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import ProjectCard from '@/components/ProjectCard'
@@ -113,6 +114,17 @@ export default function HomePage() {
           mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent);
           pointer-events: none;
         }
+        .h-hero-grid {
+          display: grid;
+          grid-template-columns: 1.05fr 0.95fr;
+          align-items: center;
+          gap: 48px;
+          position: relative;
+          z-index: 1;
+        }
+        .h-hero-text { min-width: 0; }
+        .h-hero-art { min-width: 0; }
+
         .h-brand {
           display: flex;
           align-items: center;
@@ -160,7 +172,7 @@ export default function HomePage() {
           color: #fff;
           letter-spacing: -0.04em;
           line-height: 0.88;
-          font-size: clamp(3rem, 10vw, 10rem);
+          font-size: clamp(3rem, 8vw, 9rem);
           margin: 0;
           position: relative;
           z-index: 1;
@@ -530,6 +542,8 @@ export default function HomePage() {
            RESPONSIVE
         ═══════════════════════════════════════════════ */
         @media (max-width: 1024px) {
+          .h-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+          .h-hero-art { max-width: 420px; margin-inline: auto; }
           .h-specs-inner { grid-template-columns: repeat(3, 1fr); }
           .h-spec:nth-child(3n) { border-right: none; }
           .h-feature { grid-template-columns: 1fr; min-height: auto; }
@@ -555,20 +569,29 @@ export default function HomePage() {
 
         {/* ══ 1. HERO ══ */}
         <div className={`h-hero${heroVisible ? ' on' : ''}`} ref={heroRef}>
-          <div className="h-brand">
-            <span className="h-brand-mark">MASKED<span>HELP</span></span>
-            <span className="h-brand-line" />
+          <div className="h-hero-grid">
+            <div className="h-hero-text">
+              <div className="h-brand">
+                <span className="h-brand-mark">MASKED<span>HELP</span></span>
+                <span className="h-brand-line" />
+              </div>
+              <div className="h-eyebrow">FULL STACK · AI · ROBOTICS // 2026 MODEL</div>
+              <h1 className="h-name">
+                <span className="word">MASKED</span>
+                <span className="word">HELP<span className="r">_</span></span>
+              </h1>
+              <p className="h-tagline">
+                <b>Full stack developer</b> engineered for <b>the web, hardware, and AI</b>.
+                B.Tech AI student at Amity University — builds robots, firmware,
+                and products end-to-end.
+              </p>
+            </div>
+
+            <div className="h-hero-art">
+              <AsciiHero />
+            </div>
           </div>
-          <div className="h-eyebrow">FULL STACK · AI · ROBOTICS // 2026 MODEL</div>
-          <h1 className="h-name">
-            <span className="word">MASKED</span>
-            <span className="word">HELP<span className="r">_</span></span>
-          </h1>
-          <p className="h-tagline">
-            <b>Full stack developer</b> engineered for <b>the web, hardware, and AI</b>.
-            B.Tech AI student at Amity University — builds robots, firmware,
-            and products end-to-end.
-          </p>
+
           <div className="h-scroll-cue">
             <span className="h-scroll-line" />
             SCROLL TO EXPLORE
