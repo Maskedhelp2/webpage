@@ -116,14 +116,18 @@ export default function HomePage() {
         }
         .h-hero-grid {
           display: grid;
-          grid-template-columns: 1.05fr 0.95fr;
+          grid-template-columns: max-content minmax(0, 1fr);
           align-items: center;
-          gap: 48px;
+          gap: 28px;               /* distance between MASKEDHELP and the portrait */
           position: relative;
           z-index: 1;
         }
         .h-hero-text { min-width: 0; }
-        .h-hero-art { min-width: 0; }
+        .h-hero-art {
+          min-width: 0;
+          display: flex;
+          justify-content: flex-start;
+        }
 
         .h-brand {
           display: flex;
@@ -220,6 +224,17 @@ export default function HomePage() {
           animation: scrollPulse 2s ease-in-out infinite;
         }
         @keyframes scrollPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* desktop: the text column is exactly as wide as the MASKEDHELP heading,
+           so the portrait sits 28px from the heading's edge */
+        @media (min-width: 1025px) {
+          .h-hero-text .h-eyebrow,
+          .h-hero-text .h-tagline { width: 0; min-width: 100%; }
+          .h-hero-text .h-eyebrow {
+            font-size: clamp(10px, 0.85vw, 13px);
+            letter-spacing: 0.2em;
+          }
+        }
 
         /* ═══════════════════════════════════════════════
            2. SPEC SHEET — horizontal strip
@@ -543,7 +558,7 @@ export default function HomePage() {
         ═══════════════════════════════════════════════ */
         @media (max-width: 1024px) {
           .h-hero-grid { grid-template-columns: 1fr; gap: 40px; }
-          .h-hero-art { max-width: 420px; margin-inline: auto; }
+          .h-hero-art { max-width: 460px; margin-inline: auto; justify-content: center; width: 100%; }
           .h-specs-inner { grid-template-columns: repeat(3, 1fr); }
           .h-spec:nth-child(3n) { border-right: none; }
           .h-feature { grid-template-columns: 1fr; min-height: auto; }
