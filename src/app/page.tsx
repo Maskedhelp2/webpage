@@ -11,7 +11,7 @@ const SPECS = [
   { label: 'ROLE',        value: 'FULL STACK / AI / ROBOTICS' },
   { label: 'BASE',        value: 'NOIDA, INDIA' },
   { label: 'EDUCATION',   value: 'B.TECH AI · 2024–2028' },
-  { label: 'EXPERIENCE',  value: '4 INTERNSHIPS' },
+  { label: 'EXPERIENCE',  value: '3 INTERNSHIPS' },
   { label: 'STACK SIZE',  value: '20+ TECHNOLOGIES' },
   { label: 'STATUS',      value: 'OPEN TO WORK' },
 ]
